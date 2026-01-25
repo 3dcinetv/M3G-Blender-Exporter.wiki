@@ -1,0 +1,1 @@
+M3G Format issues and defined limits (2004-2005) version 1.0 - 1.1
