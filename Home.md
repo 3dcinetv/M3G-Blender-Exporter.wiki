@@ -1,4 +1,10 @@
-Welcome to the M3G-Blender-Exporter wiki!
+# Welcome to the M3G-Blender-Exporter wiki!
+
+_Why preserving and rebuilding the M3G pipeline matters_
+
+The .m3g format is the first standardized 3D runtime format integrated directly into Java ME devices, defining a complete scene graph, animation model, lighting system, and binary asset layout intended to run under strict CPU, memory, and bandwidth constraints. While the format was later superseded by derived and containerized pipelines, the original M3G authoring toolchain has effectively disappeared, making it difficult to generate valid assets that behave correctly in real runtimes, emulators, and historical viewers. Rebuilding a modern M3G exporter for Blender restores access to this lost production layer, allowing developers and 3D technical artists to generate byte-correct assets, study how early mobile 3D engines handled transforms, materials, and animation under constrained hardware, and reuse those techniques for retro development, emulation, tooling research, and digital preservation. **This project exists to make the M3G format usable again as a practical runtime target.**
+
+
 # Known Issues & Limitations
 
 This page documents known limitations, constraints, and non-goals of the M3G Blender Exporter.  
