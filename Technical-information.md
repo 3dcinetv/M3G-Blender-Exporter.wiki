@@ -120,3 +120,33 @@ M3G is a **binary, scene graph-centric format** that encodes 3D content in a way
 - avoidance of runtime allocation
 
 This makes `.m3g` suitable for constrained environments where predictable loading and execution behavior is essential.
+
+## GENERATING THE NEW M3G EXPORTER dev log:
+Ported the entire codebase from Python 2 / Blender 2.49 API to Python 3 / Blender 3.6+ API
+Fixed the binary writer (byte order, section lengths, Adler32 checksums, compression)
+Fixed the coordinate system conversion (Blender Z-up → M3G Y-up)
+Fixed matrix layout (row-major with translation at [3,7,11])
+Fixed triangle winding order (CCW for M3G's OpenGL convention)
+Implemented BSDF material → M3G material pipeline (diffuse, ambient, emissive, specular, shininess from roughness)
+Implemented CompositingMode with blend method detection (REPLACE, ALPHA, ALPHA_ADD, MODULATE)
+Implemented texture wrapping modes (CLAMP/REPEAT from Blender's extension settings)
+Implemented Sprite3D (ObjectType 18) from scratch — billboards with crop, alpha, layer, world/pixel scaling
+Implemented MorphingMesh (ObjectType 15) — blend shapes / shape keys with MORPH_WEIGHTS animation
+Implemented SkinnedMesh (ObjectType 16) with full Rigify armature support (32 bones, vertex groups, bone hierarchy)
+Implemented bone-parented rigid meshes (purse on shoulder, weapon in hand) with vertex baking into bone-local space
+Implemented bone animation — ORIENTATION (quaternion SLERP), TRANSLATION, SCALE tracks from F-Curves
+Implemented fog system via config object (foglight) with LINEAR/EXPONENTIAL modes, hex color, near/far/density
+Implemented ambient light via config object (ambientLight) with hex color, intensity, factor
+Implemented hex color parser supporting "FFE49E", "#FFE49E", legacy comma format
+Implemented fog-background color sync with opt-out
+Implemented userID tagging system (Object#100 → integer ID for Java world.find())
+Implemented custom properties system with blocklist filtering
+Implemented verbose output system — bucket-sorted, dev/regular modes, SUMMARY table with collection breadcrumbs
+Implemented Java source export (.java file with programmatic scene construction)
+Implemented camera component transforms (perspective/orthographic, FOV, near/far)
+Implemented light component transforms (OMNI position, SPOT direction, DIRECTIONAL, attenuation)
+Updated the file format from JSR-184 v1.0 to v1.1
+Debugged the bone matrix multiplication order — the final 0.2%
+(_there are other many small issues that broke the script so many times, but I'd gladly go over them if you have further technical questions_)
+
+5,876 lines of Python. Every M3G ObjectType from 1 to 22 implemented. Binary-compliant output verified in two independent viewers (M3GViewer4.1E and WizzWorks).
