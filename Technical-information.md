@@ -122,9 +122,9 @@ M3G is a **binary, scene graph-centric format** that encodes 3D content in a way
 This makes `.m3g` suitable for constrained environments where predictable loading and execution behavior is essential.
 
 ## GENERATING THE NEW M3G EXPORTER dev log:
-Ported the entire codebase from Python 2 / Blender 2.49 API to Python 3 / Blender 3.6+ API
-Fixed the binary writer (byte order, section lengths, Adler32 checksums, compression)
-Fixed the coordinate system conversion (Blender Z-up → M3G Y-up)
+- Ported the entire codebase from Python 2 / Blender 2.49 API to Python 3 / Blender 3.6+ API
+- Fixed the binary writer (byte order, section lengths, Adler32 checksums, compression)
+- Fixed the coordinate system conversion (Blender Z-up → M3G Y-up)
 Fixed matrix layout (row-major with translation at [3,7,11])
 Fixed triangle winding order (CCW for M3G's OpenGL convention)
 Implemented BSDF material → M3G material pipeline (diffuse, ambient, emissive, specular, shininess from roughness)
