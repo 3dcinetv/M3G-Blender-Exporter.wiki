@@ -11,6 +11,6 @@ As of 2026, you can use **virtual emulation** without hardware constraints from 
 * No limit for mp3 audio (no more choking between graphic and audio sharing processing calls)
 * No limit for multi-loading instances / packages. (Camera culling is strongly advised)
 * No limit for screen size (total tri count on screen below 64k)
-* No limit for texture resolution (we keep textures below 1000x1000 pixels for full levels)
+* No limit for texture resolution (keep textures below 1000x1000 pixels for full levels)
 
 We'll update the .m3g exporter to flag an .m3g between LEGACY / EMULATION behavior.
