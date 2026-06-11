@@ -1,5 +1,9 @@
 ### Minimal Shipping
 M3G Format requires a byte-compliant header. The file must contain a camera, a light, and an ambient color. All of these elements are contained in a "world" node. This is the minimum required hierarchy. The Blender .m3g exporter does this for you, although you cannot access the "world" node. It's intrinsic to the data structure. Blender can access the camera and light through the Outliner. The Ambient light can be accessed as the "world" color in the World property tab.
+* Your LIGHT should be visible in the scene (outliner / visibility on)
+* Your CAMERA should be visible in the scene (outliner / visibility on)
+* Your World color should be other than black to see the environment / contrast with your object correctly (try blue first).
+
 
 ### M3G Viewers
 Your 3D scene only renders THROUGH the camera in the WizzWorks M3G viewer.  
