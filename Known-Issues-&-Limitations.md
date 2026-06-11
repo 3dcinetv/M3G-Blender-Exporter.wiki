@@ -6,7 +6,7 @@ M3G Format issues and defined limits (2004-2005) version 1.0 - 1.1
 
 
 ### Building for Legacy Hardware or Emulation devices
-As of 2026, you can use **virtual emulation** without hardware constraints from 2004. The 64k triangles at one single time on screen is the only restriction, this is due to the math used to process the API drawcalls. 
+As of 2026, you can use **virtual emulation** without hardware constraints from 2004. The 64k triangles at one single time on screen is the only restriction, this is due to the math used to process the API drawcalls. Other than that:
 * No limit for world size (below the tri count)
 * No limit for mp3 audio (no more choking between graphic and audio sharing processing calls)
 * No limit for multi-loading instances / packages. (Camera culling is strongly advised)
