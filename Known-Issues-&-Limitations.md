@@ -22,3 +22,7 @@ As of 2026, you can use **virtual emulation** without hardware constraints from 
 * No limit for texture resolution (keep textures below 1000x1000 pixels for full levels)
 
 We'll update the .m3g exporter to flag an .m3g between LEGACY / EMULATION behavior.
+
+
+### Animation
+This exporter supports the Blender metarig as default bone rig hierarchy and its naming convention. However, because of the .m3g limitations, DO NOT KEY BONE SCALING. Only key rotation, translation for bones.
