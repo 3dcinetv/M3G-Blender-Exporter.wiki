@@ -25,4 +25,4 @@ We'll update the .m3g exporter to flag an .m3g between LEGACY / EMULATION behavi
 
 
 ### Animation
-This exporter supports the Blender metarig as default bone rig hierarchy and its naming convention. However, because of the .m3g limitations, DO NOT KEY BONE SCALING. Only key rotation, translation for bones.
+This exporter supports the Blender metarig as default bone rig hierarchy and its naming convention. However, because of the .m3g limitations, DO NOT KEY BONE SCALING. You can only key bone animation for rotation and location per JSR184 requirement.
