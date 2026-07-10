@@ -3,4 +3,5 @@
 * [[Technical Information]]
 * [[Troubleshooting]]
 * [[Bone Hierarchy]]
+* [[Texturing and Alpha]]
 * [[API Property Override]]
